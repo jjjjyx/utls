@@ -323,7 +323,7 @@ func (c *Conn) clientHandshake(ctx context.Context) (err error) {
 			return err
 		}
 	}
-
+	c.clientHello = hello
 	c.serverName = hello.serverName
 
 	if _, err := c.writeHandshakeRecord(hello, nil); err != nil {

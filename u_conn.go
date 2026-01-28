@@ -174,6 +174,7 @@ func (uconn *UConn) uLoadSession() error {
 		uconn.sessionController.setPskToUConn()
 	case shouldLoad:
 		hello := uconn.HandshakeState.Hello.getPrivatePtr()
+		uconn.clientHello = hello
 		uconn.sessionController.utlsAboutToLoadSession()
 		session, earlySecret, binderKey, err := uconn.loadSession(hello)
 		if session == nil || err != nil {
