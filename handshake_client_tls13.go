@@ -581,6 +581,25 @@ func getSharedKey(peerData []byte, key *ecdh.PrivateKey) ([]byte, error) {
 
 func (hs *clientHandshakeStateTLS13) establishHandshakeKeys() error {
 	c := hs.c
+	// 检查服务端选择的 curve 是否需要使用 fallback 密钥
+	serverGroup := hs.serverHello.serverShare.group
+	if serverGroup != hs.keyShareKeys.curveID &&
+		serverGroup != X25519MLKEM768 &&
+		serverGroup != X25519Kyber768Draft00 {
+		// 服务端选了不同的 curve，尝试使用 fallback
+		if hs.keyShareKeys.fallbackKeys != nil {
+			if fallbackKey, ok := hs.keyShareKeys.fallbackKeys[serverGroup]; ok {
+				hs.keyShareKeys.ecdhe = fallbackKey
+				hs.keyShareKeys.curveID = serverGroup
+			} else {
+				c.sendAlert(alertIllegalParameter)
+				return errors.New("tls: server selected unsupported key share")
+			}
+		} else {
+			c.sendAlert(alertIllegalParameter)
+			return errors.New("tls: server selected unsupported key share")
+		}
+	}
 
 	ecdhePeerData := hs.serverHello.serverShare.data
 	if hs.serverHello.serverShare.group == X25519MLKEM768 {

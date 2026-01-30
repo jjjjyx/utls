@@ -5,6 +5,7 @@
 package tls
 
 import (
+	"crypto/ecdh"
 	"crypto/mlkem"
 	crand "crypto/rand"
 	"crypto/sha256"
@@ -1101,10 +1102,10 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 				compressionNone,
 			},
 			Extensions: []TLSExtension{
-				&SNIExtension{},                  //server_name
-				&ExtendedMasterSecretExtension{}, //extended_master_secret
-				&RenegotiationInfoExtension{Renegotiation: RenegotiateOnceAsClient}, //extensionRenegotiationInfo
-				&SupportedCurvesExtension{[]CurveID{ //supported_groups
+				&SNIExtension{},                  // server_name
+				&ExtendedMasterSecretExtension{}, // extended_master_secret
+				&RenegotiationInfoExtension{Renegotiation: RenegotiateOnceAsClient}, // extensionRenegotiationInfo
+				&SupportedCurvesExtension{[]CurveID{ // supported_groups
 					X25519,
 					CurveP256,
 					CurveP384,
@@ -1112,14 +1113,14 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 					CurveID(FakeFFDHE2048),
 					CurveID(FakeFFDHE3072),
 				}},
-				&SupportedPointsExtension{SupportedPoints: []byte{ //ec_point_formats
+				&SupportedPointsExtension{SupportedPoints: []byte{ // ec_point_formats
 					pointFormatUncompressed,
 				}},
 				&SessionTicketExtension{},
-				&ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}}, //application_layer_protocol_negotiation
+				&ALPNExtension{AlpnProtocols: []string{"h2", "http/1.1"}}, // application_layer_protocol_negotiation
 				&StatusRequestExtension{},
 				&FakeDelegatedCredentialsExtension{
-					SupportedSignatureAlgorithms: []SignatureScheme{ //signature_algorithms
+					SupportedSignatureAlgorithms: []SignatureScheme{ // signature_algorithms
 						ECDSAWithP256AndSHA256,
 						ECDSAWithP384AndSHA384,
 						ECDSAWithP521AndSHA512,
@@ -1128,15 +1129,15 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 				},
 				&KeyShareExtension{[]KeyShare{
 					{Group: X25519},
-					{Group: CurveP256}, //key_share
+					{Group: CurveP256}, // key_share
 				}},
 				&SupportedVersionsExtension{[]uint16{
-					VersionTLS13, //supported_versions
+					VersionTLS13, // supported_versions
 					VersionTLS12,
 					VersionTLS11,
 					VersionTLS10,
 				}},
-				&SignatureAlgorithmsExtension{SupportedSignatureAlgorithms: []SignatureScheme{ //signature_algorithms
+				&SignatureAlgorithmsExtension{SupportedSignatureAlgorithms: []SignatureScheme{ // signature_algorithms
 					ECDSAWithP256AndSHA256,
 					ECDSAWithP384AndSHA384,
 					ECDSAWithP521AndSHA512,
@@ -1149,11 +1150,11 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 					ECDSAWithSHA1,
 					PKCS1WithSHA1,
 				}},
-				&PSKKeyExchangeModesExtension{[]uint8{ //psk_key_exchange_modes
+				&PSKKeyExchangeModesExtension{[]uint8{ // psk_key_exchange_modes
 					PskModeDHE,
 				}},
-				&FakeRecordSizeLimitExtension{Limit: 0x4001},             //record_size_limit
-				&UtlsPaddingExtension{GetPaddingLen: BoringPaddingStyle}, //padding
+				&FakeRecordSizeLimitExtension{Limit: 0x4001},             // record_size_limit
+				&UtlsPaddingExtension{GetPaddingLen: BoringPaddingStyle}, // padding
 			}}, nil
 	case HelloFirefox_102:
 		return ClientHelloSpec{
@@ -1182,10 +1183,10 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 				compressionNone,
 			},
 			Extensions: []TLSExtension{
-				&SNIExtension{},                  //server_name
-				&ExtendedMasterSecretExtension{}, //extended_master_secret
-				&RenegotiationInfoExtension{Renegotiation: RenegotiateOnceAsClient}, //extensionRenegotiationInfo
-				&SupportedCurvesExtension{[]CurveID{ //supported_groups
+				&SNIExtension{},                  // server_name
+				&ExtendedMasterSecretExtension{}, // extended_master_secret
+				&RenegotiationInfoExtension{Renegotiation: RenegotiateOnceAsClient}, // extensionRenegotiationInfo
+				&SupportedCurvesExtension{[]CurveID{ // supported_groups
 					X25519,
 					CurveP256,
 					CurveP384,
@@ -1193,14 +1194,14 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 					CurveID(FakeFFDHE2048),
 					CurveID(FakeFFDHE3072),
 				}},
-				&SupportedPointsExtension{SupportedPoints: []byte{ //ec_point_formats
+				&SupportedPointsExtension{SupportedPoints: []byte{ // ec_point_formats
 					pointFormatUncompressed,
 				}},
 				&SessionTicketExtension{},
-				&ALPNExtension{AlpnProtocols: []string{"h2"}}, //application_layer_protocol_negotiation
+				&ALPNExtension{AlpnProtocols: []string{"h2"}}, // application_layer_protocol_negotiation
 				&StatusRequestExtension{},
 				&FakeDelegatedCredentialsExtension{
-					SupportedSignatureAlgorithms: []SignatureScheme{ //signature_algorithms
+					SupportedSignatureAlgorithms: []SignatureScheme{ // signature_algorithms
 						ECDSAWithP256AndSHA256,
 						ECDSAWithP384AndSHA384,
 						ECDSAWithP521AndSHA512,
@@ -1209,13 +1210,13 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 				},
 				&KeyShareExtension{[]KeyShare{
 					{Group: X25519},
-					{Group: CurveP256}, //key_share
+					{Group: CurveP256}, // key_share
 				}},
 				&SupportedVersionsExtension{[]uint16{
-					VersionTLS13, //supported_versions
+					VersionTLS13, // supported_versions
 					VersionTLS12,
 				}},
-				&SignatureAlgorithmsExtension{SupportedSignatureAlgorithms: []SignatureScheme{ //signature_algorithms
+				&SignatureAlgorithmsExtension{SupportedSignatureAlgorithms: []SignatureScheme{ // signature_algorithms
 					ECDSAWithP256AndSHA256,
 					ECDSAWithP384AndSHA384,
 					ECDSAWithP521AndSHA512,
@@ -1228,11 +1229,11 @@ func utlsIdToSpec(id ClientHelloID) (ClientHelloSpec, error) {
 					ECDSAWithSHA1,
 					PKCS1WithSHA1,
 				}},
-				&PSKKeyExchangeModesExtension{[]uint8{ //psk_key_exchange_modes
+				&PSKKeyExchangeModesExtension{[]uint8{ // psk_key_exchange_modes
 					PskModeDHE,
 				}},
-				&FakeRecordSizeLimitExtension{Limit: 0x4001},             //record_size_limit
-				&UtlsPaddingExtension{GetPaddingLen: BoringPaddingStyle}, //padding
+				&FakeRecordSizeLimitExtension{Limit: 0x4001},             // record_size_limit
+				&UtlsPaddingExtension{GetPaddingLen: BoringPaddingStyle}, // padding
 			}}, nil
 	case HelloFirefox_105:
 		return ClientHelloSpec{
@@ -2874,6 +2875,9 @@ func (uconn *UConn) ApplyPreset(p *ClientHelloSpec) error {
 			}
 		case *KeyShareExtension:
 			preferredCurveIsSet := false
+			if uconn.HandshakeState.State13.KeyShareKeys.FallbackKeys == nil {
+				uconn.HandshakeState.State13.KeyShareKeys.FallbackKeys = make(map[CurveID]*ecdh.PrivateKey)
+			}
 			for i := range ext.KeyShares {
 				curveID := ext.KeyShares[i].Group
 				if isGREASEUint16(uint16(curveID)) { // just in case the user set a GREASE value instead of unGREASEd
@@ -2905,6 +2909,7 @@ func (uconn *UConn) ApplyPreset(p *ClientHelloSpec) error {
 					}
 					uconn.HandshakeState.State13.KeyShareKeys.Mlkem = mlkemKey
 					uconn.HandshakeState.State13.KeyShareKeys.MlkemEcdhe = ecdheKey
+					uconn.HandshakeState.State13.KeyShareKeys.FallbackKeys[X25519] = ecdheKey
 				} else {
 					ecdheKey, err := generateECDHEKey(uconn.config.rand(), curveID)
 					if err != nil {
@@ -2913,9 +2918,11 @@ func (uconn *UConn) ApplyPreset(p *ClientHelloSpec) error {
 					}
 
 					ext.KeyShares[i].Data = ecdheKey.PublicKey().Bytes()
+					uconn.HandshakeState.State13.KeyShareKeys.FallbackKeys[curveID] = ecdheKey
 					if !preferredCurveIsSet {
 						// only do this once for the first non-grease curve
 						uconn.HandshakeState.State13.KeyShareKeys.Ecdhe = ecdheKey
+						uconn.HandshakeState.State13.KeyShareKeys.FallbackKeys[curveID] = ecdheKey
 						preferredCurveIsSet = true
 					}
 				}
